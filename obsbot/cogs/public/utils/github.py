@@ -86,6 +86,7 @@ class GitHubHelper:
             branch = event_body['ref'].split('/', 2)[2]
             project = event_body['repository']['full_name']
             head_hash = event_body['after']
+            await asyncio.sleep(5)
             prs = await self.get_with_retry(f'https://api.github.com/repos/{project}/commits/{head_hash}/pulls')
             for pr in prs or []:
                 if (
